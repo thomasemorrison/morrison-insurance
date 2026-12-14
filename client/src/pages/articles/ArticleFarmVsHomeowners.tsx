@@ -1,222 +1,315 @@
-import { useRef, useEffect } from "react";
+import type { CSSProperties } from "react";
 import { Link } from "wouter";
-import { ArrowRight, Clock, ChevronRight } from "lucide-react";
-import { useSeoMeta } from "@/hooks/useSeoMeta";
+import {
+  ArticleLayout,
+  ArticleSection,
+  ArticleH2,
+  ArticleP,
+  ArticleCallout,
+} from "../../components/ArticleLayout";
+import { SchemaMarkup } from "../../components/SchemaMarkup";
 
-function useScrollFadeUp() {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const container = ref.current;
-    if (!container) return;
-    const observer = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("visible"); observer.unobserve(e.target); } }),
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
-    );
-    container.querySelectorAll(".fade-up").forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-  return ref;
-}
+export const FARM_ARTICLE = {
+  slug: "farm-insurance-vs-homeowners-insurance",
+  title: "Farm Insurance vs. Homeowners Insurance in Texas",
+  pageTitle: "Farm vs. Homeowners Insurance in Texas | Morrison Insurance",
+  description:
+    "Home on a few East Texas acres? Compare home and farm insurance, then check barns, tractors, livestock and property use with a local agent in Center.",
+  heroImage: "/manus-storage/farm-vs-homeowners-portrait_6ad73dae.jpg",
+  datePublished: "2026-06-07",
+  dateModified: "2026-12-14",
+} as const;
+
+const ARTICLE_URL = `https://morrison-ins.net/resources/${FARM_ARTICLE.slug}`;
+const linkStyle: CSSProperties = {
+  color: "var(--pine)",
+  fontWeight: 600,
+  textDecoration: "underline",
+  textUnderlineOffset: "3px",
+};
+const listStyle: CSSProperties = {
+  paddingLeft: "1.25rem",
+  margin: "0 0 1.5rem",
+  fontFamily: "Inter, sans-serif",
+  fontSize: "1rem",
+  lineHeight: 1.8,
+  color: "var(--text-body)",
+};
+const cellStyle: CSSProperties = {
+  padding: "0.875rem",
+  textAlign: "left",
+  verticalAlign: "top",
+  borderBottom: "1px solid var(--border)",
+  lineHeight: 1.65,
+};
+
+const COMPARISON = [
+  [
+    "House and household belongings",
+    "Usually the main focus, with limits and covered causes of loss set by the policy.",
+    "Can be included along with farm property. Confirm the dwelling and contents limits.",
+  ],
+  [
+    "Barns, sheds and fences",
+    "Some residential structures may be included. Farming or business use can change coverage.",
+    "Farm structures can be insured when included. Check each building, its use and its limit.",
+  ],
+  [
+    "Tractors and farm equipment",
+    "Do not assume household-property coverage applies to equipment used for farming.",
+    "Equipment coverage may be available. Confirm listed items, use, valuation and covered losses.",
+  ],
+  [
+    "Cattle, horses and other animals",
+    "Do not assume the animals' value is insured under a homeowners policy.",
+    "Livestock coverage may be available for specified losses. Animal values and exclusions need review.",
+  ],
+  [
+    "Liability from activities on the land",
+    "Personal liability is subject to policy terms; farming or business activities may be excluded.",
+    "Farm liability can address covered operations. Sales, boarding, hunting and visitors need specific discussion.",
+  ],
+];
 
 export default function ArticleFarmVsHomeowners() {
-  useSeoMeta(
-    "Farm Insurance vs. Homeowners Insurance: What's the Difference? | Morrison Insurance",
-    "If you own land, livestock, or equipment in East Texas, a standard homeowners policy probably isn't enough. Here's what farm insurance covers that homeowners insurance doesn't."
-  );
-  
-// Set og:image for social sharing / Metricool
-useEffect(() => {
-  const setMeta = (prop: string, val: string) => {
-    let el = document.querySelector(`meta[property="${prop}"]`) as HTMLMetaElement | null;
-    if (!el) { el = document.createElement("meta"); el.setAttribute("property", prop); document.head.appendChild(el); }
-    el.setAttribute("content", val);
-  };
-  setMeta("og:image", "/manus-storage/farm-vs-homeowners-portrait_6ad73dae.jpg");
-  setMeta("og:type", "article");
-  return () => { setMeta("og:type", "website"); };
-}, []);
-const pageRef = useScrollFadeUp();
-
   return (
-    <div ref={pageRef}>
-      {/* Hero */}
-      <section style={{ backgroundColor: "var(--pine)", padding: "5rem 0 4rem" }}>
-        <div className="container">
-          <nav style={{ marginBottom: "1.5rem", display: "flex", gap: "0.5rem", alignItems: "center", flexWrap: "wrap" }}>
-            <Link href="/" style={{ fontFamily: "Inter, sans-serif", fontSize: "0.875rem", color: "oklch(0.65 0.01 80)", textDecoration: "none" }}>Home</Link>
-            <ChevronRight size={14} style={{ color: "oklch(0.50 0.01 80)" }} />
-            <Link href="/resources" style={{ fontFamily: "Inter, sans-serif", fontSize: "0.875rem", color: "oklch(0.65 0.01 80)", textDecoration: "none" }}>Resources</Link>
-            <ChevronRight size={14} style={{ color: "oklch(0.50 0.01 80)" }} />
-            <span style={{ fontFamily: "Inter, sans-serif", fontSize: "0.875rem", color: "var(--amber-brand)" }}>Farm & Ranch</span>
-          </nav>
-          <div className="fade-up">
-            <span style={{ fontFamily: "Inter, sans-serif", fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--amber-brand)", backgroundColor: "oklch(0.22 0.06 155)", padding: "0.25rem 0.75rem", borderRadius: "2rem" }}>Farm & Ranch</span>
-          </div>
-          <h1 className="fade-up" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 700, fontSize: "clamp(1.875rem, 4vw, 3rem)", color: "white", lineHeight: 1.2, marginTop: "1.25rem", marginBottom: "1.25rem", maxWidth: "800px", transitionDelay: "80ms" }}>
-            Farm Insurance vs. Homeowners Insurance: What's the Difference?
-          </h1>
-          <div className="fade-up" style={{ display: "flex", alignItems: "center", gap: "1.25rem", transitionDelay: "160ms" }}>
-            <span style={{ display: "flex", alignItems: "center", gap: "0.375rem", fontFamily: "Inter, sans-serif", fontSize: "0.875rem", color: "oklch(0.65 0.01 80)" }}>
-              <Clock size={14} /> 5 min read
-            </span>
-            <span style={{ fontFamily: "Inter, sans-serif", fontSize: "0.875rem", color: "oklch(0.55 0.01 80)" }}>Morrison Insurance · Center, TX</span>
-          </div>
-          <p className="fade-up" style={{ fontFamily: "Inter, sans-serif", fontSize: "1.0625rem", color: "oklch(0.78 0.01 80)", lineHeight: 1.75, marginTop: "1.5rem", maxWidth: "680px", transitionDelay: "240ms" }}>
-            If you own land, livestock, or farm equipment in East Texas, a standard homeowners policy probably isn't enough. Here's what farm and ranch insurance covers that homeowners insurance doesn't — and why it matters for property owners across Shelby County.
-          </p>
-        </div>
-      </section>
+    <ArticleLayout
+      pageTitle={FARM_ARTICLE.pageTitle}
+      metaDescription={FARM_ARTICLE.description}
+      canonicalSlug={FARM_ARTICLE.slug}
+      category="Farm & Ranch"
+      title={FARM_ARTICLE.title}
+      readTime="6 min read"
+      excerpt="A home outside Center with a barn, a tractor and a few cattle raises a useful question: does your homeowners policy match the way you use the property? Start with what is on the land and what happens there."
+      heroImage={FARM_ARTICLE.heroImage}
+      educationalCta
+      relatedArticles={[
+        {
+          category: "Home Insurance",
+          title: "What Does Homeowners Insurance Actually Cover in Texas?",
+          href: "/resources/what-does-homeowners-insurance-cover-texas",
+          image: "/manus-storage/homeowners-cover-portrait_e57ab9b9.jpg",
+        },
+        {
+          category: "Farm & Ranch",
+          title: "Hunting Lease Liability Insurance in East Texas",
+          href: "/resources/hunting-lease-liability-insurance-east-texas",
+          image: "/manus-storage/hunting-lease-portrait_bd3812a3.jpg",
+        },
+      ]}
+    >
+      <SchemaMarkup
+        type="article"
+        headline={FARM_ARTICLE.title}
+        description={FARM_ARTICLE.description}
+        url={ARTICLE_URL}
+        datePublished={FARM_ARTICLE.datePublished}
+        dateModified={FARM_ARTICLE.dateModified}
+        authorName="Morrison Insurance"
+        publisherName="Morrison Insurance"
+        publisherUrl="https://morrison-ins.net"
+        imageUrl={`https://morrison-ins.net${FARM_ARTICLE.heroImage}`}
+        breadcrumbs={[
+          { name: "Home", url: "https://morrison-ins.net/" },
+          { name: "Resources", url: "https://morrison-ins.net/resources" },
+          { name: FARM_ARTICLE.title, url: ARTICLE_URL },
+        ]}
+      />
 
-      {/* Section 1 */}
-      <section style={{ backgroundColor: "var(--cream)", padding: "4rem 0" }}>
-        <div className="container" style={{ maxWidth: "780px" }}>
-          <h2 className="fade-up" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 700, fontSize: "clamp(1.5rem, 2.5vw, 2rem)", color: "var(--pine)", marginBottom: "1.25rem" }}>
-            Why a Standard Homeowners Policy Falls Short on Farm Property
-          </h2>
-          <p className="fade-up" style={{ fontFamily: "Inter, sans-serif", fontSize: "1.0625rem", color: "oklch(0.35 0.01 250)", lineHeight: 1.8, marginBottom: "1.25rem" }}>
-            A standard homeowners policy is designed for a residential property — a house, a yard, maybe a detached garage. The moment your property involves farming or ranching operations, you're in territory that most homeowners policies explicitly exclude. That means the barn, the tractor, the cattle, the hay stored in the field — all of it may be unprotected under a policy that was never designed to cover it.
-          </p>
-          <p className="fade-up" style={{ fontFamily: "Inter, sans-serif", fontSize: "1.0625rem", color: "oklch(0.35 0.01 250)", lineHeight: 1.8 }}>
-            This is one of the most common coverage gaps we see at Morrison Insurance. A family buys a few acres, adds some cattle or horses, puts up a barn — and assumes their existing homeowners policy covers everything. It usually doesn't. And when something goes wrong, they find out the hard way.
-          </p>
-        </div>
-      </section>
+      <ArticleSection>
+        <ArticleP>
+          Published <time dateTime={FARM_ARTICLE.datePublished}>June 7, 2026</time>
+          {" · "}Updated <time dateTime={FARM_ARTICLE.dateModified}>December 14, 2026</time>
+          {" · "}Editorial responsibility: Morrison Insurance
+        </ArticleP>
+        <ArticleH2>What is the difference between farm and homeowners insurance?</ArticleH2>
+        <ArticleP>
+          Homeowners insurance focuses on your home, household belongings and personal liability.
+          Farm and ranch insurance can combine those needs with farm buildings, equipment and
+          farming liability when those coverages are included in the policy. The main difference
+          is the property and activities the policy is designed to cover.
+        </ArticleP>
+        <ArticleP>
+          A rural address or a few acres does not answer the question by itself. Your buildings,
+          animals, equipment, sales and visitors help an agent understand what needs review.
+          The actual policy, its limits and any endorsements determine coverage.
+        </ArticleP>
+        <ArticleCallout label="Start with the use of the property">
+          A shed holding household tools and a shed storing hay for sale may look much the same.
+          Tell your agent how each building is used, not just what it is called.
+        </ArticleCallout>
+        <ArticleP>
+          The <a href="https://www.tdi.texas.gov/pubs/consumer/cb025.html" style={linkStyle}>Texas Department of Insurance home insurance guide</a>
+          {" "}explains the usual home-policy coverages and identifies farm and ranch insurance
+          as a type of property insurance for rural homes on land used for farming and livestock.
+        </ArticleP>
+      </ArticleSection>
 
-      {/* Section 2 */}
-      <section style={{ backgroundColor: "white", padding: "4rem 0" }}>
-        <div className="container" style={{ maxWidth: "780px" }}>
-          <h2 className="fade-up" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 700, fontSize: "clamp(1.5rem, 2.5vw, 2rem)", color: "var(--pine)", marginBottom: "1.25rem" }}>
-            What Farm & Ranch Insurance Covers
-          </h2>
-          <p className="fade-up" style={{ fontFamily: "Inter, sans-serif", fontSize: "1.0625rem", color: "oklch(0.35 0.01 250)", lineHeight: 1.8, marginBottom: "1.25rem" }}>
-            A farm and ranch policy is a specialized package that combines elements of homeowners, commercial, and agricultural insurance into a single policy tailored for working land. Here's what it typically covers:
-          </p>
-          <p className="fade-up" style={{ fontFamily: "Inter, sans-serif", fontSize: "1.0625rem", color: "oklch(0.35 0.01 250)", lineHeight: 1.8, marginBottom: "1.25rem" }}>
-            <strong>Farm structures and outbuildings</strong> — barns, equipment sheds, hay storage, fencing, and other structures used in farm operations are covered under a farm policy. A standard homeowners policy may cover a detached garage, but it won't cover a working barn or a cattle pen.
-          </p>
-          <p className="fade-up" style={{ fontFamily: "Inter, sans-serif", fontSize: "1.0625rem", color: "oklch(0.35 0.01 250)", lineHeight: 1.8, marginBottom: "1.25rem" }}>
-            <strong>Farm equipment and machinery</strong> — tractors, hay balers, trailers, and other farm equipment represent significant investments. Farm policies cover this equipment for damage, theft, and breakdown in ways that personal auto or homeowners policies cannot.
-          </p>
-          <p className="fade-up" style={{ fontFamily: "Inter, sans-serif", fontSize: "1.0625rem", color: "oklch(0.35 0.01 250)", lineHeight: 1.8, marginBottom: "1.25rem" }}>
-            <strong>Livestock</strong> — cattle, horses, and other livestock can be covered for death due to covered perils. The specific coverage varies by carrier and policy, so it's important to review the details carefully.
-          </p>
-          <p className="fade-up" style={{ fontFamily: "Inter, sans-serif", fontSize: "1.0625rem", color: "oklch(0.35 0.01 250)", lineHeight: 1.8 }}>
-            <strong>Farm liability</strong> — if someone is injured on your farm property, or if your livestock causes an accident on a public road, farm liability coverage protects you. This is a critical coverage for any working farm or ranch in East Texas.
-          </p>
-        </div>
-      </section>
-
-      {/* Section 3 */}
-      <section style={{ backgroundColor: "var(--cream-dark)", padding: "4rem 0" }}>
-        <div className="container" style={{ maxWidth: "780px" }}>
-          <h2 className="fade-up" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 700, fontSize: "clamp(1.5rem, 2.5vw, 2rem)", color: "var(--pine)", marginBottom: "1.25rem" }}>
-            East Texas Considerations: Timber, Cattle, and Horses
-          </h2>
-          <p className="fade-up" style={{ fontFamily: "Inter, sans-serif", fontSize: "1.0625rem", color: "oklch(0.35 0.01 250)", lineHeight: 1.8, marginBottom: "1.25rem" }}>
-            Shelby County and the surrounding region have a distinctive agricultural landscape. Timber is a major industry, and many landowners have timber operations alongside cattle grazing or horse operations. Each of these creates specific insurance needs.
-          </p>
-          <p className="fade-up" style={{ fontFamily: "Inter, sans-serif", fontSize: "1.0625rem", color: "oklch(0.35 0.01 250)", lineHeight: 1.8, marginBottom: "1.25rem" }}>
-            Timber operations involve equipment, liability exposure, and the risk of fire — all of which require coverage beyond a standard homeowners policy. Horse owners face unique liability concerns, since horses can cause serious injuries and property damage. A farm policy with equine liability coverage is essential for anyone keeping horses in East Texas.
-          </p>
-          <p className="fade-up" style={{ fontFamily: "Inter, sans-serif", fontSize: "1.0625rem", color: "oklch(0.35 0.01 250)", lineHeight: 1.8 }}>
-            Cattle operations need coverage for the animals themselves, the equipment used to manage them, and the liability that comes with having livestock near public roads. In East Texas, where cattle crossings and open range situations are common, this liability coverage is not optional — it's essential.
-          </p>
-        </div>
-      </section>
-
-      {/* Section 4 */}
-      <section style={{ backgroundColor: "white", padding: "4rem 0" }}>
-        <div className="container" style={{ maxWidth: "780px" }}>
-          <h2 className="fade-up" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 700, fontSize: "clamp(1.5rem, 2.5vw, 2rem)", color: "var(--pine)", marginBottom: "1.25rem" }}>
-            Hobby Farm vs. Working Farm: Which Policy Do You Need?
-          </h2>
-          <p className="fade-up" style={{ fontFamily: "Inter, sans-serif", fontSize: "1.0625rem", color: "oklch(0.35 0.01 250)", lineHeight: 1.8, marginBottom: "1.25rem" }}>
-            Not everyone with a few acres needs a full commercial farm policy. The right coverage depends on the nature and scale of your operation. A hobby farm — a few chickens, a small garden, maybe a horse or two — may be adequately covered with an enhanced homeowners policy that includes a farm endorsement. A working farm or ranch with significant livestock, equipment, and income from agricultural operations needs a dedicated farm policy.
-          </p>
-          <p className="fade-up" style={{ fontFamily: "Inter, sans-serif", fontSize: "1.0625rem", color: "oklch(0.35 0.01 250)", lineHeight: 1.8 }}>
-            The key question is whether your property generates income from agricultural activities. If it does, most standard homeowners policies will not cover losses related to those activities. An independent agent who understands the East Texas agricultural landscape can help you determine exactly what coverage you need — and make sure you're not paying for coverage you don't need either.
-          </p>
-        </div>
-      </section>
-
-      {/* Key Takeaways */}
-      <section style={{ backgroundColor: "var(--pine)", padding: "4rem 0" }}>
-        <div className="container" style={{ maxWidth: "780px" }}>
-          <div className="fade-up">
-            <span style={{ fontFamily: "Inter, sans-serif", fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--amber-brand)" }}>Key Takeaways</span>
-            <div style={{ width: "3rem", height: "3px", backgroundColor: "var(--amber-brand)", margin: "0.75rem 0 1.5rem" }} />
-            <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 700, fontSize: "clamp(1.5rem, 2.5vw, 1.875rem)", color: "white", marginBottom: "1.5rem" }}>
-              What to remember about farm vs. homeowners insurance
-            </h2>
-            <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "1rem" }}>
-              {[
-                "Standard homeowners policies exclude farm operations, equipment, and agricultural liability.",
-                "Farm & ranch policies cover barns, equipment, livestock, and farm liability in a single package.",
-                "East Texas landowners with cattle, horses, or timber operations need specialized coverage.",
-                "Whether you need a farm policy depends on the scale and income-generating nature of your operation.",
-                "An independent agent familiar with East Texas agriculture can help you find the right fit.",
-              ].map((item, i) => (
-                <li key={i} style={{ display: "flex", gap: "0.875rem", alignItems: "flex-start" }}>
-                  <span style={{ width: "20px", height: "20px", borderRadius: "50%", backgroundColor: "var(--amber-brand)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, marginTop: "2px" }}>
-                    <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                  </span>
-                  <span style={{ fontFamily: "Inter, sans-serif", fontSize: "1rem", color: "oklch(0.82 0.01 80)", lineHeight: 1.7 }}>{item}</span>
-                </li>
+      <ArticleSection white>
+        <ArticleH2>Compare the house, barn, equipment and liability</ArticleH2>
+        <ArticleP>
+          Use this comparison to prepare questions. It describes common differences, not a
+          promise that a particular item or activity is covered.
+        </ArticleP>
+        <div
+          className="fade-up"
+          role="region"
+          aria-label="Farm and homeowners insurance comparison"
+          tabIndex={0}
+          style={{ overflowX: "auto", marginBottom: "1.5rem", border: "1px solid var(--border)", borderRadius: "0.5rem" }}
+        >
+          <table style={{ width: "100%", minWidth: "620px", borderCollapse: "collapse", fontFamily: "Inter, sans-serif", fontSize: "0.9375rem", color: "var(--text-body)" }}>
+            <caption style={{ padding: "1rem", textAlign: "left", fontWeight: 600, color: "var(--pine)" }}>
+              Common differences to discuss with your agent
+              <span className="block sm:hidden" style={{ paddingTop: "0.5rem", fontWeight: 400 }}>
+                On a phone, swipe across to see both policy types.
+              </span>
+            </caption>
+            <thead style={{ backgroundColor: "var(--cream)" }}>
+              <tr>
+                <th scope="col" style={cellStyle}>What to review</th>
+                <th scope="col" style={cellStyle}>Homeowners insurance</th>
+                <th scope="col" style={cellStyle}>Farm and ranch insurance</th>
+              </tr>
+            </thead>
+            <tbody>
+              {COMPARISON.map(([item, home, farm]) => (
+                <tr key={item}>
+                  <th scope="row" style={{ ...cellStyle, fontWeight: 600 }}>{item}</th>
+                  <td style={cellStyle}>{home}</td>
+                  <td style={cellStyle}>{farm}</td>
+                </tr>
               ))}
-            </ul>
-          </div>
+            </tbody>
+          </table>
         </div>
-      </section>
+        <ArticleP>
+          <a href="https://www.travelers.com/resources/business-industries/agribusiness/farm-and-ranch-insurance-vs-homeowners-insurance" style={linkStyle}>Travelers' educational comparison</a>
+          {" "}describes how farm policies can address property and activities beyond the usual
+          homeowners policy. Available coverages and eligibility vary by insurer.
+        </ArticleP>
+      </ArticleSection>
 
-      {/* Local CTA */}
-      <section style={{ backgroundColor: "var(--cream)", padding: "4rem 0" }}>
-        <div className="container" style={{ maxWidth: "780px" }}>
-          <div className="fade-up" style={{ backgroundColor: "white", borderRadius: "0.75rem", padding: "2.5rem", boxShadow: "0 4px 24px rgba(0,0,0,0.07)", borderLeft: "4px solid var(--pine)" }}>
-            <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 700, fontSize: "clamp(1.375rem, 2vw, 1.75rem)", color: "var(--pine)", marginBottom: "0.875rem" }}>
-              Talk to a local farm insurance expert
-            </h2>
-            <p style={{ fontFamily: "Inter, sans-serif", fontSize: "1rem", color: "oklch(0.40 0.01 250)", lineHeight: 1.75, marginBottom: "1.5rem" }}>
-              Morrison Insurance has been protecting East Texas farms and ranches for over a century. We understand the land, the livestock, and the unique risks that come with working property in Shelby County. Call us or stop by our office on the Center square to talk through your coverage options.
-            </p>
-            <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
-              <Link href="/contact">
-                <button className="btn-primary" style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                  Get a Free Quote <ArrowRight size={16} />
-                </button>
-              </Link>
-              <a href="tel:+19365982791">
-                <button className="btn-outline" style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                  Call (936) 598-2791
-                </button>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ArticleSection>
+        <ArticleH2>Do you need farm insurance for a few East Texas acres?</ArticleH2>
+        <ArticleP>
+          Start by describing what you do there. Keeping a garden for your household is a
+          different conversation from selling produce, boarding horses or cutting hay for sale.
+          A small operation still deserves a clear review of buildings, animals and equipment.
+        </ArticleP>
+        <ArticleP>
+          Do not use “hobby farm” or the absence of farm income as a substitute for that review.
+          Ask whether the existing homeowners policy fits the actual use, whether an available
+          endorsement would address it, or whether a farm policy is appropriate.
+        </ArticleP>
+        <ArticleH2>Three situations to talk through</ArticleH2>
+        <ul className="fade-up" style={listStyle}>
+          <li><strong>A home near Center with a garden and a storage shed.</strong> Explain what is stored in the shed and whether anything is sold from the property.</li>
+          <li><strong>A few cattle, a tractor and a hay barn near Shelbyville.</strong> Ask separately about the animals, equipment, building and liability from the activities.</li>
+          <li><strong>Horse boarding, paid hunting or visitors buying produce.</strong> Describe each activity, who comes onto the land and whether you charge a fee.</li>
+        </ul>
+        <ArticleP>
+          These are examples, not coverage decisions. They show why two properties with the same
+          acreage can need different conversations.
+        </ArticleP>
+      </ArticleSection>
 
-      {/* Related Articles */}
-      <section style={{ backgroundColor: "var(--cream-dark)", padding: "4rem 0" }}>
-        <div className="container" style={{ maxWidth: "780px" }}>
-          <h3 className="fade-up" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 700, fontSize: "1.375rem", color: "var(--pine)", marginBottom: "1.5rem" }}>Related Articles</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {[
-              { href: "/resources/what-does-homeowners-insurance-cover-texas", title: "What Does Homeowners Insurance Actually Cover in Texas?", category: "Home Insurance" },
-              { href: "/resources/small-business-insurance-coverage-gaps", title: "Does Your Small Business Have the Right Insurance Coverage?", category: "Business Insurance" },
-            ].map((a) => (
-              <Link key={a.href} href={a.href} style={{ textDecoration: "none" }}>
-                <div className="fade-up" style={{ backgroundColor: "white", borderRadius: "0.5rem", padding: "1.5rem", boxShadow: "0 2px 8px rgba(0,0,0,0.06)", borderTop: "3px solid var(--pine)", transition: "transform 200ms, box-shadow 200ms" }}
-                  onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = "translateY(-3px)"; (e.currentTarget as HTMLElement).style.boxShadow = "0 8px 24px rgba(0,0,0,0.10)"; }}
-                  onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = "translateY(0)"; (e.currentTarget as HTMLElement).style.boxShadow = "0 2px 8px rgba(0,0,0,0.06)"; }}
-                >
-                  <span style={{ fontFamily: "Inter, sans-serif", fontSize: "0.75rem", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--amber-brand)" }}>{a.category}</span>
-                  <p style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 600, fontSize: "1rem", color: "var(--pine)", marginTop: "0.5rem", lineHeight: 1.4 }}>{a.title}</p>
-                  <span style={{ display: "flex", alignItems: "center", gap: "0.375rem", fontFamily: "Inter, sans-serif", fontSize: "0.875rem", color: "var(--pine)", fontWeight: 600, marginTop: "0.875rem" }}>Read Article <ArrowRight size={13} /></span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-    </div>
+      <ArticleSection white>
+        <ArticleH2>What should cattle, horse and timber owners ask?</ArticleH2>
+        <ArticleP>
+          For cattle and horses, separate insurance for the animals themselves from liability
+          arising from your activities. Ask which animals are included, how values are recorded
+          and which losses are covered. Discuss boarding, riding lessons or other paid activities separately.
+        </ArticleP>
+        <ArticleP>
+          For timber property, describe standing timber, equipment, access roads and any work
+          taking place on the tract. Do not assume coverage for a house or farm building also
+          answers questions about timber, logging or equipment used by a contractor.
+        </ArticleP>
+        <ArticleP>
+          If you lease grazing or hunting land away from your home, identify that location too.
+          Ask whether the policy includes the location and the activity. Keep leases and written
+          requests available for a private review.
+        </ArticleP>
+        <ArticleP>
+          <a href="https://agrilife.org/texasaglaw/files/2022/09/How-Landowners-Can-Protect-Themselves-From-Liability.pdf" style={linkStyle}>Texas A&M AgriLife Extension's landowner liability guide</a>
+          {" "}recommends matching insurance to every activity on the property. It specifically
+          advises checking additional activities such as a roadside fruit stand or guided hunts,
+          even when a farm and ranch policy is already in place.
+        </ArticleP>
+        <ArticleP>
+          For the hunting-specific questions, see the
+          <Link href="/resources/hunting-lease-liability-insurance-east-texas" style={linkStyle}> East Texas hunting lease guide</Link>.
+        </ArticleP>
+      </ArticleSection>
+
+      <ArticleSection>
+        <ArticleH2>Bring this checklist to a property review</ArticleH2>
+        <ArticleP>
+          You do not have to know the name of the right policy before asking for help.
+          A short list of what is on the property is a useful place to start.
+        </ArticleP>
+        <ul className="fade-up" style={listStyle}>
+          <li><strong>Locations and use.</strong> Note where you live, other tracts you own or lease, and what happens at each location.</li>
+          <li><strong>Buildings and fences.</strong> List barns, sheds, greenhouses and other structures, with their use and approximate size.</li>
+          <li><strong>Equipment and animals.</strong> List tractors, implements, trailers and livestock. Note borrowed, leased or financed items.</li>
+          <li><strong>Sales, workers and visitors.</strong> Describe produce or hay sales, hired help, boarding, hunting arrangements and public visits.</li>
+          <li><strong>Current paperwork.</strong> Have the policy summary, endorsements, renewal date and any relevant lease or lender requirements available.</li>
+        </ul>
+        <ArticleCallout label="One useful question">
+          “Does this policy include every building and activity I have described, and where
+          would I need a change?” Ask the agent to point to the relevant policy wording.
+        </ArticleCallout>
+        <ArticleP>
+          Keep policy numbers, contracts and personal documents out of public comments and
+          general website forms. Ask the agency how to share them privately. The
+          <Link href="/prepare-for-a-conversation" style={linkStyle}> preparation page</Link>
+          {" "}can help you organize a first conversation without uploading documents.
+        </ArticleP>
+      </ArticleSection>
+
+      <ArticleSection white>
+        <ArticleH2>Common questions about home and farm coverage</ArticleH2>
+        <h3 className="fade-up" style={{ fontFamily: "Inter, sans-serif", fontSize: "1.125rem", color: "var(--pine)", marginBottom: "0.75rem" }}>Can a farm policy include my house?</h3>
+        <ArticleP>
+          Yes, farm and ranch policies can include the home and household belongings as well
+          as selected farm property. Check that the home, contents, limits and covered losses
+          are actually included in the policy being considered.
+        </ArticleP>
+        <h3 className="fade-up" style={{ fontFamily: "Inter, sans-serif", fontSize: "1.125rem", color: "var(--pine)", marginBottom: "0.75rem" }}>Does a homeowners policy cover a barn?</h3>
+        <ArticleP>
+          It depends on the policy and the barn's use. Home policies may include residential
+          outbuildings, but farming or business use can change coverage. Describe what is
+          kept there and how the building is used before relying on a general “other structures” limit.
+        </ArticleP>
+        <h3 className="fade-up" style={{ fontFamily: "Inter, sans-serif", fontSize: "1.125rem", color: "var(--pine)", marginBottom: "0.75rem" }}>Does a farm policy cover every activity on the land?</h3>
+        <ArticleP>
+          No single policy label answers that question. Tell the agent about each activity,
+          including sales, boarding, paid recreation and work on other tracts. Some activities
+          may need an endorsement or different coverage.
+        </ArticleP>
+      </ArticleSection>
+
+      <ArticleSection>
+        <ArticleH2>Talk through your property with a local agent</ArticleH2>
+        <ArticleP>
+          If you live in Center, Timpson, Joaquin, Tenaha, Shelbyville or elsewhere in Deep East
+          Texas, start with one question about your property. Bring your renewal and your list
+          of buildings and activities to Morrison Insurance in Center. A local agent can help
+          you read the policy and discuss what needs attention.
+        </ArticleP>
+        <ArticleP>
+          <a href="tel:+19365982791" style={linkStyle}>Call (936) 598-2791</a>
+          {" "}or <Link href="/contact" style={linkStyle}>ask for a property-review conversation</Link>.
+          To understand the first step, see <Link href="/what-to-expect" style={linkStyle}>what happens after you get in touch</Link>.
+        </ArticleP>
+        <ArticleP>
+          Sources checked December 14, 2026: Texas Department of Insurance's home insurance
+          guide; Travelers' farm-versus-homeowners comparison; and Texas A&M AgriLife
+          Extension's August 2022 landowner liability guide. This is general information.
+          Your policy and endorsements determine coverage.
+        </ArticleP>
+      </ArticleSection>
+    </ArticleLayout>
   );
 }

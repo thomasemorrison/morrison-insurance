@@ -117,9 +117,9 @@ export const ARTICLE_META: Record<string, ArticleMeta> = {
     slug: "texas-auto-insurance-requirements",
   },
   "/resources/farm-insurance-vs-homeowners-insurance": {
-    title: "Farm Insurance vs. Homeowners Insurance: What's the Difference? | Morrison Insurance",
+    title: "Farm vs. Homeowners Insurance in Texas | Morrison Insurance",
     description:
-      "If you own land, livestock, or equipment in East Texas, a standard homeowners policy probably isn't enough. Here's what farm insurance covers that homeowners insurance doesn't.",
+      "Home on a few East Texas acres? Compare home and farm insurance, then check barns, tractors, livestock and property use with a local agent in Center.",
     image: "/manus-storage/farm-vs-homeowners-portrait_6ad73dae.jpg",
     slug: "farm-insurance-vs-homeowners-insurance",
   },

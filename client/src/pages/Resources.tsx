@@ -117,11 +117,11 @@ const articles = [
   },
   {
     category: "Farm & Ranch",
-    title: "Farm Insurance vs. Homeowners Insurance: What's the Difference?",
-    excerpt: "If you own land, livestock, or equipment, a standard homeowners policy probably isn't enough. Here's what farm insurance covers that homeowners insurance doesn't — and why it matters for East Texas property owners.",
-    readTime: "5 min read",
+    title: "Farm Insurance vs. Homeowners Insurance in Texas",
+    excerpt: "A home on a few East Texas acres? Compare the house, barn, equipment and liability, then use a practical checklist to prepare for a property review.",
+    readTime: "6 min read",
     href: "/resources/farm-insurance-vs-homeowners-insurance",
-    image: "https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=800&q=70",
+    image: "/manus-storage/farm-vs-homeowners-portrait_6ad73dae.jpg",
   },
   {
     category: "Business Insurance",

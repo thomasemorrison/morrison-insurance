@@ -85,6 +85,9 @@ const pageRef = useScrollFadeUp();
           <p className="fade-up" style={{ fontFamily: "Inter, sans-serif", fontSize: "1.0625rem", color: "oklch(0.35 0.01 250)", lineHeight: 1.8 }}>
             <strong>Liability coverage</strong> protects you if someone is injured on your property or if you accidentally damage someone else's property. It covers legal fees and settlements up to your policy limit. Given how litigious our society has become, many homeowners are underinsured here — standard policies often start at $100,000, but $300,000 or more is a much safer threshold for most families.
           </p>
+          <p className="fade-up" style={{ fontFamily: "Inter, sans-serif", fontSize: "1.0625rem", color: "oklch(0.35 0.01 250)", lineHeight: 1.8, marginTop: "1.25rem" }}>
+            Have a barn, livestock or equipment on your land? <Link href="/resources/farm-insurance-vs-homeowners-insurance" style={{ color: "var(--pine)", textDecoration: "underline" }}>Compare homeowners and farm insurance for a rural property</Link> before assuming the house policy includes every building and activity.
+          </p>
         </div>
       </section>
 

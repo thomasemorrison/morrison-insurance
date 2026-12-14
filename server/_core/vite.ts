@@ -12,6 +12,7 @@ import {
   injectStaticPageMeta,
 } from "./articleMeta";
 import { getLegacyArticleRedirect } from "./legacyArticleRedirects";
+import { injectFarmArticleHtml } from "./farmArticleHtml";
 
 export async function setupVite(app: Express, server: Server) {
   const serverOptions = {
@@ -62,6 +63,7 @@ export async function setupVite(app: Express, server: Server) {
       } else if (staticPageMeta) {
         page = injectStaticPageMeta(page, staticPageMeta);
       }
+      page = injectFarmArticleHtml(page, articlePath);
 
       res.status(200).set({ "Content-Type": "text/html" }).end(page);
     } catch (e) {
@@ -107,7 +109,8 @@ export function serveStatic(app: Express) {
         : staticPageMeta
           ? injectStaticPageMeta(html, staticPageMeta)
           : html;
-      res.status(200).set({ "Content-Type": "text/html" }).send(page);
+      const contentPage = injectFarmArticleHtml(page, articlePath);
+      res.status(200).set({ "Content-Type": "text/html" }).send(contentPage);
     });
   });
 }
