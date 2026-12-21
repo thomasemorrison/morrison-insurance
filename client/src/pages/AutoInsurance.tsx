@@ -46,15 +46,13 @@ export default function AutoInsurancePage() {
           "✔ Multiple carriers — we shop for you",
           "✔ Local agents who know East Texas roads",
         ]}
-        howItWorksHeader="What auto insurance actually covers"
-        howItWorksIntro="Auto insurance is more than just a legal requirement — it's what protects you, your passengers, and your finances when something goes wrong. Here's what a standard policy typically includes:"
+        howItWorksHeader="Start with your auto insurance question"
+        howItWorksIntro="Tell us whether you are comparing a renewal, adding a driver or changing vehicles. You do not need every answer to start. Use Speak with a Local Agent above, or call (936) 598-2791. Keep these details nearby if you have them:"
         howItWorksBullets={[
-          "Liability coverage — pays for damage or injuries you cause to others",
-          "Collision coverage — pays to repair or replace your vehicle after an accident",
-          "Comprehensive coverage — covers theft, weather damage, hitting a deer, and more",
-          "Uninsured/underinsured motorist — protects you when the other driver doesn't have enough coverage",
-          "Medical payments — helps cover medical bills for you and your passengers",
-          "Roadside assistance and rental reimbursement — optional but often worth it",
+          "Your current policy summary or renewal notice, and the date you want to discuss.",
+          "The drivers and vehicles involved, how the vehicles are used, and what has changed.",
+          "One question about the coverages, limits or deductibles you want to compare.",
+          "Keep paperwork private. Ask the team how to share documents rather than attaching them to a first message.",
         ]}
         builtForHeader="Coverage built for how East Texans drive"
         builtForIntro="East Texas roads and lifestyles are different from what you'll find in the city. We understand that, and we help make sure your coverage reflects it."

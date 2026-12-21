@@ -121,6 +121,24 @@ describe("seven exact acquisition search entries", () => {
     }
   });
 
+  it("gives auto visitors a preparation-first answer without changing contact or related-reading paths", () => {
+    const html = render("/auto-insurance");
+    expect(html).toContain("Start with your auto insurance question");
+    expect(html).toContain("Tell us whether you are comparing a renewal, adding a driver or changing vehicles.");
+    expect(html).toContain("You do not need every answer to start.");
+    expect(html).toContain("(936) 598-2791");
+    expect(html).toContain("Your current policy summary or renewal notice");
+    expect(html).toContain("how the vehicles are used, and what has changed");
+    expect(html).toContain("coverages, limits or deductibles you want to compare");
+    expect(html).toContain("Ask the team how to share documents rather than attaching them to a first message.");
+    expect(html).not.toContain("What auto insurance actually covers");
+    expect(html).toContain('href="/contact"');
+    expect(html).toContain('href="/start-here"');
+    for (const guide of ["auto-insurance-center-tx", "car-insurance-quotes-center-tx", "car-insurance-agents-center-tx", "car-insurance-companies-center-tx"]) {
+      expect(html).toContain(`href="/resources/${guide}"`);
+    }
+  });
+
   it("exposes Resources article links and local human next steps", () => {
     const html = render("/resources");
     expect(html).toContain("Plain-language guides for East Texans");
