@@ -5,6 +5,7 @@ import { BRAND, IMAGES, STAFF } from "@/lib/constants";
 import QuoteForm from "@/components/QuoteForm";
 import { useSeoMeta } from "@/hooks/useSeoMeta";
 import AcquisitionPath from "@/components/AcquisitionPath";
+import LocalAgentHero from "@/components/LocalAgentHero";
 
 function useScrollFadeUp(selector = ".fade-up") {
   const ref = useRef<HTMLDivElement>(null);
@@ -81,153 +82,13 @@ const processSteps = [
 export default function HomePage() {
   const pageRef = useScrollFadeUp();
   useSeoMeta(
-    "Morrison Insurance | Center, TX Since 1923",
-    "Independent insurance agency in Center, TX since 1923. Home, auto, business & farm coverage for Shelby County and Deep East Texas."
+    "Independent Insurance Agent in Center, TX | Morrison Insurance",
+    "Talk through a renewal, a change at home or work, or a new quote with an independent local agent in Center, Texas. Serving Deep East Texas since 1923."
   );
 
   return (
     <div ref={pageRef}>
-      {/* Hero image preload hint for LCP optimization */}
-      <img
-        src={IMAGES.heroPanoramic}
-        fetchPriority="high"
-        decoding="async"
-        aria-hidden="true"
-        style={{ position: "absolute", width: 0, height: 0, opacity: 0, pointerEvents: "none" }}
-        alt=""
-      />
-      {/* ── HERO ── */}
-      <section
-        style={{
-          position: "relative",
-          minHeight: "90vh",
-          display: "flex",
-          alignItems: "center",
-          overflow: "hidden",
-        }}
-      >
-        {/* Full-width panoramic hero: Center TX square — courthouse left, Morrison Insurance right */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            backgroundImage: `url(${IMAGES.heroPanoramic})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center 40%",
-            zIndex: 0,
-          }}
-        />
-        {/* Gradient overlay — deep green left for text legibility, fades to transparent right */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            background: "linear-gradient(100deg, oklch(0.18 0.06 155 / 0.92) 0%, oklch(0.18 0.06 155 / 0.80) 40%, oklch(0.18 0.06 155 / 0.35) 65%, oklch(0.18 0.06 155 / 0.10) 100%)",
-            zIndex: 1,
-          }}
-        />
-        {/* Bottom fade for smooth section transition */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            background: "linear-gradient(to top, oklch(0.18 0.06 155 / 0.50) 0%, transparent 25%)",
-            zIndex: 1,
-          }}
-        />
-
-        <div className="container" style={{ position: "relative", zIndex: 3, paddingTop: "5rem", paddingBottom: "5rem" }}>
-          <div style={{ maxWidth: "680px" }}>
-            {/* Supporting line */}
-            <div className="fade-up" style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "1.5rem" }}>
-              <div style={{ width: "2.5rem", height: "2px", backgroundColor: "var(--amber-brand)" }} />
-              <span
-                style={{
-                  fontFamily: "Inter, sans-serif",
-                  fontSize: "0.8125rem",
-                  fontWeight: 600,
-                  letterSpacing: "0.14em",
-                  textTransform: "uppercase",
-                  color: "var(--amber-brand)",
-                }}
-              >
-                Let us help you find the right coverage
-              </span>
-            </div>
-
-            {/* H1 */}
-            <h1
-              className="fade-up"
-              style={{
-                fontFamily: "'Cormorant Garamond', Georgia, serif",
-                fontWeight: 700,
-                fontSize: "clamp(2.5rem, 5vw, 4rem)",
-                color: "white",
-                lineHeight: 1.1,
-                marginBottom: "1.5rem",
-                transitionDelay: "80ms",
-              }}
-            >
-              Local roots.<br />
-              <span style={{ color: "var(--amber-brand)" }}>Grounded in community.</span>
-            </h1>
-
-            <p
-              className="fade-up"
-              style={{
-                fontFamily: "Inter, sans-serif",
-                fontSize: "1.125rem",
-                color: "oklch(0.88 0.01 80)",
-                lineHeight: 1.7,
-                marginBottom: "2.5rem",
-                maxWidth: "560px",
-                transitionDelay: "160ms",
-              }}
-            >
-              Serving East Texans since 1923, Morrison Insurance helps protect what matters most with clear guidance, local service, and coverage that fits your life.
-            </p>
-
-            <div className="fade-up" style={{ display: "flex", flexWrap: "wrap", gap: "1rem", transitionDelay: "240ms" }}>
-              <Link href="/contact" className="btn-amber" style={{ fontSize: "1rem", padding: "0.875rem 2rem" }}>
-                Speak with a Local Agent
-                <ArrowRight size={16} />
-              </Link>
-              <a href={BRAND.phoneHref} className="btn-white" style={{ fontSize: "1rem", padding: "0.875rem 2rem" }}>
-                <Phone size={16} />
-                Call Now
-              </a>
-            </div>
-
-            {/* Trust badges */}
-            <div
-              className="fade-up"
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: "1.5rem",
-                marginTop: "3rem",
-                transitionDelay: "320ms",
-              }}
-            >
-              {["100+ Years in Business", "Independent Agency", "Local Team"].map((badge) => (
-                <div key={badge} style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                  <CheckCircle size={15} style={{ color: "var(--amber-brand)", flexShrink: 0 }} />
-                  <span
-                    style={{
-                      fontFamily: "Inter, sans-serif",
-                      fontSize: "0.875rem",
-                      fontWeight: 500,
-                      color: "oklch(0.88 0.01 80)",
-                    }}
-                  >
-                    {badge}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      <LocalAgentHero />
 
       <AcquisitionPath />
 

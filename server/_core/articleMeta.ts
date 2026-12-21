@@ -31,6 +31,42 @@ const BASE_URL = "https://morrison-ins.net";
  * reliable for crawlers that do not execute JavaScript.
  */
 export const STATIC_PAGE_META: Record<string, StaticPageMeta> = {
+  "/": {
+    title: "Independent Insurance Agent in Center, TX | Morrison Insurance",
+    description: "Talk through a renewal, a change at home or work, or a new quote with an independent local agent in Center, Texas. Serving Deep East Texas since 1923.",
+    image: "/manus-storage/MIBldgcurrent_0dda216e.webp",
+    canonicalPath: "/",
+  },
+  "/contact": {
+    title: "Contact a Local Agent in Center, TX | Morrison Insurance",
+    description: "Call, email or send a general insurance question to a local Morrison agent in Center, Texas. Find the office, regular hours and what happens next.",
+    image: "/manus-storage/MIBldgcurrent_0dda216e.webp",
+    canonicalPath: "/contact",
+  },
+  "/home-insurance": {
+    title: "Home Insurance Center TX | Morrison Insurance | Shelby County",
+    description: "Homeowners insurance for homes, mobile homes, lake houses, and rental properties in Center, TX. Independent agency serving Shelby County since 1923.",
+    image: "/manus-storage/MIBldgcurrent_0dda216e.webp",
+    canonicalPath: "/home-insurance",
+  },
+  "/business-insurance": {
+    title: "Business Insurance Center TX | Morrison Insurance | Shelby County",
+    description: "Business insurance for contractors, restaurants, retail shops, and small businesses in Center, TX. Independent agency serving Shelby County since 1923.",
+    image: "/manus-storage/MIBldgcurrent_0dda216e.webp",
+    canonicalPath: "/business-insurance",
+  },
+  "/farm-ranch-insurance": {
+    title: "Farm Ranch Insurance Center TX | Morrison Insurance | Shelby County",
+    description: "Farm and ranch insurance for land, equipment, livestock, and rural properties in Center, TX. Independent agency serving Shelby County since 1923.",
+    image: "/manus-storage/MIBldgcurrent_0dda216e.webp",
+    canonicalPath: "/farm-ranch-insurance",
+  },
+  "/resources": {
+    title: "Insurance Resources for East Texans | Morrison Insurance",
+    description: "Plain-language guides for East Texans about auto, home, business, and rural insurance. Start with a topic, prepare questions, or talk to a local Morrison Insurance agent.",
+    image: "/manus-storage/MIBldgcurrent_0dda216e.webp",
+    canonicalPath: "/resources",
+  },
   "/start-here": {
     title: "Start With Your Insurance Question | Morrison Insurance, Center TX",
     description: "Choose a useful starting point for a renewal, home or rural property, business paperwork, or existing-policy question. Talk with a local person in Center, Texas.",
@@ -348,8 +384,8 @@ export function injectArticleMeta(html: string, meta: ArticleMeta): string {
 
 /**
  * Inject crawler-visible metadata for a non-article route. These pages are
- * rendered client-side, so their route-specific metadata needs to be present
- * in the initial HTML just as it is for resource articles.
+ * mounted client-side; their route-specific metadata must also be present in
+ * the initial HTML, including pages with scoped initial content rendering.
  */
 export function injectStaticPageMeta(html: string, meta: StaticPageMeta): string {
   const canonicalUrl = `${BASE_URL}${meta.canonicalPath}`;
@@ -357,40 +393,50 @@ export function injectStaticPageMeta(html: string, meta: StaticPageMeta): string
     ? meta.image
     : `${BASE_URL}${meta.image}`;
 
+  const escapeHtml = (value: string): string => value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
   const setMetaProperty = (property: string, content: string, h: string): string => {
-    const escapedContent = content.replace(/"/g, "&quot;");
+    const escapedContent = escapeHtml(content);
     const tagRegex = new RegExp(
       `<meta\\s+property=["']${property}["'][^>]*>|<meta\\s+[^>]*property=["']${property}["'][^>]*>`,
       "i"
     );
     const newTag = `<meta property="${property}" content="${escapedContent}" />`;
     return tagRegex.test(h)
-      ? h.replace(tagRegex, newTag)
-      : h.replace("</head>", `  ${newTag}\n  </head>`);
+      ? h.replace(tagRegex, () => newTag)
+      : h.replace(/<\/head>/i, () => `  ${newTag}\n  </head>`);
   };
 
   const setMetaName = (name: string, content: string, h: string): string => {
-    const escapedContent = content.replace(/"/g, "&quot;");
+    const escapedContent = escapeHtml(content);
     const tagRegex = new RegExp(
       `<meta\\s+name=["']${name}["'][^>]*>|<meta\\s+[^>]*name=["']${name}["'][^>]*>`,
       "i"
     );
     const newTag = `<meta name="${name}" content="${escapedContent}" />`;
     return tagRegex.test(h)
-      ? h.replace(tagRegex, newTag)
-      : h.replace("</head>", `  ${newTag}\n  </head>`);
+      ? h.replace(tagRegex, () => newTag)
+      : h.replace(/<\/head>/i, () => `  ${newTag}\n  </head>`);
   };
 
   const setCanonical = (url: string, h: string): string => {
     const tagRegex = /<link\s+rel=["']canonical["'][^>]*>/i;
-    const newTag = `<link rel="canonical" href="${url}" />`;
+    const newTag = `<link rel="canonical" href="${escapeHtml(url)}" />`;
     return tagRegex.test(h)
-      ? h.replace(tagRegex, newTag)
-      : h.replace("</head>", `  ${newTag}\n  </head>`);
+      ? h.replace(tagRegex, () => newTag)
+      : h.replace(/<\/head>/i, () => `  ${newTag}\n  </head>`);
   };
 
   let result = html;
-  result = result.replace(/<title>[^<]*<\/title>/i, `<title>${meta.title}</title>`);
+  const titleTag = `<title>${escapeHtml(meta.title)}</title>`;
+  const titleRegex = /<title>[^<]*<\/title>/i;
+  result = titleRegex.test(result)
+    ? result.replace(titleRegex, () => titleTag)
+    : result.replace(/<\/head>/i, () => `${titleTag}\n</head>`);
   result = setMetaName("description", meta.description, result);
   result = setMetaProperty("og:type", "website", result);
   result = setMetaProperty("og:url", canonicalUrl, result);

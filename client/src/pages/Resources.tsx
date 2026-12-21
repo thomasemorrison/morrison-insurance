@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { ArrowRight, Clock } from "lucide-react";
 import AcquisitionPath from "@/components/AcquisitionPath";
@@ -18,7 +18,7 @@ function useScrollFadeUp() {
   return ref;
 }
 
-const articles = [
+export const articles = [
   {
     category: "Auto Insurance",
     title: "What to Bring for a Car Insurance Quote in Center, TX",
@@ -94,7 +94,7 @@ const articles = [
   {
     category: "Farm & Ranch",
     title: "New World Screwworm in Texas: What East Texas Livestock Owners and Landowners Need to Know",
-    excerpt: "41 confirmed infestations. 21 Texas counties under movement restrictions. Here's what the outbreak means for East Texas ranchers, landowners, and pet owners — and what to watch for right now.",
+    excerpt: "A guide to the livestock pest, questions to discuss with a veterinarian, and where to check current official updates before making animal-movement decisions.",
     readTime: "6 min read",
     href: "/resources/new-world-screwworm-texas-livestock-farm-insurance",
     image: "/manus-storage/screwworm-east-texas-cattle-portrait_f2681b22.jpg",
@@ -126,7 +126,7 @@ const articles = [
   {
     category: "Business Insurance",
     title: "Does Your Small Business Have the Right Insurance Coverage?",
-    excerpt: "Many small business owners in East Texas are underinsured — or have coverage that doesn't match how their business actually operates. Here are the most common gaps we see and how to address them.",
+    excerpt: "Questions to ask about your business property, liability and day-to-day work, so you can discuss whether your policy matches how your business operates.",
     readTime: "6 min read",
     href: "/resources/small-business-insurance-coverage-gaps",
     image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=70",
@@ -142,7 +142,7 @@ const articles = [
   {
     category: "Auto Insurance",
     title: "What Happens If You're in an Accident with an Uninsured Driver in Texas?",
-    excerpt: "Texas has one of the highest rates of uninsured drivers in the country. Here's what happens if you're in an accident with someone who doesn't have insurance — and how to protect yourself.",
+    excerpt: "What to ask about your own policy if an uninsured driver hits your car, and which details to gather for a conversation with your agent.",
     readTime: "5 min read",
     href: "/resources/uninsured-driver-accident-texas",
     image: "https://images.unsplash.com/photo-1627398924667-7f4ab354ab49?w=800&q=70",
@@ -166,7 +166,7 @@ const articles = [
   {
     category: "Home Insurance",
     title: "Why Is My Texas Homeowners Insurance Going Up?",
-    excerpt: "Texas homeowners are seeing rate increases of 20–40% or more. Here's what's actually driving the increases, what you can do about it, and why shopping your policy with an independent agent matters more than ever.",
+    excerpt: "A guide to the questions behind a homeowners renewal increase, what details to compare, and what to discuss with a local agent before making a change.",
     readTime: "5 min read",
     href: "/resources/why-is-homeowners-insurance-going-up-texas",
     image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=70",
@@ -190,7 +190,7 @@ const articles = [
   {
     category: "General",
     title: "Umbrella Insurance: Why East Texas Families and Landowners Need It",
-    excerpt: "A single lawsuit can wipe out savings, property, and future income. Umbrella insurance adds a critical extra layer of protection — and it costs less than most people think.",
+    excerpt: "What an umbrella policy can—and cannot—add, and which questions East Texas families and landowners can bring to an agent.",
     readTime: "5 min read",
     href: "/resources/umbrella-insurance-east-texas",
     image: "https://images.unsplash.com/photo-1644676654534-abc4f62ceee1?w=800&q=70",
@@ -263,8 +263,15 @@ const articles = [
 
 const categories = ["All", "Home Insurance", "Auto Insurance", "Business Insurance", "Farm & Ranch", "General", "Claims", "Recreational"];
 
+export function getResourceArticles(category: string) {
+  return category === "All" ? articles : articles.filter(article => article.category === category);
+}
+
 export default function ResourcesPage() {
   const pageRef = useScrollFadeUp();
+  const [activeCategory, setActiveCategory] = useState("All");
+  const matchingArticles = getResourceArticles(activeCategory);
+  const featured = matchingArticles[0];
 
   return (
     <div ref={pageRef}>
@@ -348,47 +355,56 @@ export default function ResourcesPage() {
       {/* Articles */}
       <section style={{ backgroundColor: "var(--cream)", padding: "5rem 0" }}>
         <div className="container">
-          {/* Category filter (visual only) */}
+          {/* Accessible category filters */}
           <div
-            className="fade-up"
+            role="group"
+            aria-label="Filter guides by topic"
             style={{
               display: "flex",
               flexWrap: "wrap",
               gap: "0.5rem",
-              marginBottom: "3rem",
+              marginBottom: "1rem",
             }}
           >
-            {categories.map((cat, i) => (
-              <span
+            {categories.map((cat) => (
+              <button
+                type="button"
                 key={cat}
+                aria-pressed={activeCategory === cat}
+                aria-controls="resource-results"
+                onClick={() => setActiveCategory(cat)}
                 style={{
                   fontFamily: "Inter, sans-serif",
                   fontSize: "0.875rem",
                   fontWeight: 500,
-                  padding: "0.375rem 1rem",
+                  padding: "0.625rem 1rem",
+                  minHeight: "44px",
                   borderRadius: "2rem",
-                  backgroundColor: i === 0 ? "var(--pine)" : "white",
-                  color: i === 0 ? "white" : "oklch(0.45 0.01 250)",
-                  border: `1px solid ${i === 0 ? "var(--pine)" : "var(--border)"}`,
+                  backgroundColor: activeCategory === cat ? "var(--pine)" : "white",
+                  color: activeCategory === cat ? "white" : "oklch(0.45 0.01 250)",
+                  border: `1px solid ${activeCategory === cat ? "var(--pine)" : "var(--border)"}`,
                   cursor: "pointer",
                   transition: "background-color 180ms, color 180ms",
                 }}
               >
                 {cat}
-              </span>
+              </button>
             ))}
           </div>
 
+          <p role="status" style={{ marginBottom: "1.5rem", color: "var(--pine)" }}>
+            {matchingArticles.length} guides · {activeCategory}
+          </p>
+          <div id="resource-results">
           {/* Featured article */}
-          <div
-            className="fade-up"
+          {featured && <div
             style={{ marginBottom: "3rem" }}
           >
             <Link
-              href={articles[0].href}
+              href={featured.href}
+              className="grid grid-cols-1 md:grid-cols-2"
               style={{
                 display: "grid",
-                gridTemplateColumns: "1fr 1fr",
                 gap: "0",
                 backgroundColor: "white",
                 borderRadius: "0.75rem",
@@ -413,7 +429,7 @@ export default function ResourcesPage() {
                     marginBottom: "1rem",
                   }}
                 >
-                  Featured · {articles[0].category}
+                  Featured · {featured.category}
                 </span>
                 <h2
                   style={{
@@ -425,7 +441,7 @@ export default function ResourcesPage() {
                     marginBottom: "1rem",
                   }}
                 >
-                  {articles[0].title}
+                  {featured.title}
                 </h2>
                 <p
                   style={{
@@ -436,7 +452,7 @@ export default function ResourcesPage() {
                     marginBottom: "1.5rem",
                   }}
                 >
-                  {articles[0].excerpt}
+                  {featured.excerpt}
                 </p>
                 <div style={{ display: "flex", alignItems: "center", gap: "1.25rem" }}>
                   <span
@@ -454,27 +470,26 @@ export default function ResourcesPage() {
                   </span>
                   <span style={{ display: "flex", alignItems: "center", gap: "0.375rem", fontFamily: "Inter, sans-serif", fontSize: "0.8125rem", color: "oklch(0.55 0.01 250)" }}>
                     <Clock size={13} />
-                    {articles[0].readTime}
+                    {featured.readTime}
                   </span>
                 </div>
               </div>
               <div style={{ position: "relative", minHeight: "320px" }}>
                 <img
-                  src={articles[0].image}
-                  alt={articles[0].title}
+                  src={featured.image}
+                  alt={featured.title}
                   style={{ width: "100%", height: "100%", objectFit: "cover" }}
                 />
               </div>
             </Link>
-          </div>
+          </div>}
 
           {/* Article grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {articles.slice(1).map((article, i) => (
+            {matchingArticles.slice(1).map((article, i) => (
               <Link
                 key={article.href}
                 href={article.href}
-                className="fade-up"
                 style={{
                   display: "flex",
                   flexDirection: "column",
@@ -565,6 +580,7 @@ export default function ResourcesPage() {
                 </div>
               </Link>
             ))}
+          </div>
           </div>
         </div>
       </section>

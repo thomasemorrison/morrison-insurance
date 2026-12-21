@@ -3,6 +3,8 @@ import { Link } from "wouter";
 import { Phone, Mail, MapPin, Clock, CheckCircle } from "lucide-react";
 import { BRAND, IMAGES } from "@/lib/constants";
 import QuoteForm from "@/components/QuoteForm";
+import ContactFirstStep from "@/components/ContactFirstStep";
+import { useSeoMeta } from "@/hooks/useSeoMeta";
 
 function useScrollFadeUp() {
   const ref = useRef<HTMLDivElement>(null);
@@ -21,74 +23,68 @@ function useScrollFadeUp() {
 
 export default function ContactPage() {
   const pageRef = useScrollFadeUp();
+  useSeoMeta(
+    "Contact a Local Agent in Center, TX | Morrison Insurance",
+    "Call, email or send a general insurance question to a local Morrison agent in Center, Texas. Find the office, regular hours and what happens next."
+  );
+
+  // The app's route reset runs after client navigation; honor this explicit
+  // question-form destination after that reset without changing other routes.
+  useEffect(() => {
+    if (window.location.hash !== "#send-a-question") return;
+    const frame = window.requestAnimationFrame(() => {
+      const target = document.getElementById("send-a-question");
+      target?.scrollIntoView({ block: "start" });
+      target?.focus({ preventScroll: true });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   return (
     <div ref={pageRef}>
-      {/* Hero */}
-      <section style={{ backgroundColor: "var(--pine)", padding: "5rem 0 4rem" }}>
-        <div className="container">
-          <nav style={{ marginBottom: "1.5rem", display: "flex", gap: "0.5rem", alignItems: "center" }}>
-            <Link href="/" style={{ fontFamily: "Inter, sans-serif", fontSize: "0.875rem", color: "oklch(0.65 0.01 80)", textDecoration: "none" }}>Home</Link>
-            <span style={{ color: "oklch(0.50 0.01 80)" }}>/</span>
-            <span style={{ fontFamily: "Inter, sans-serif", fontSize: "0.875rem", color: "var(--amber-brand)" }}>Contact</span>
-          </nav>
-          <div style={{ maxWidth: "640px" }}>
-            <span
-              style={{
-                fontFamily: "Inter, sans-serif",
-                fontSize: "0.75rem",
-                fontWeight: 600,
-                letterSpacing: "0.12em",
-                textTransform: "uppercase",
-                color: "var(--amber-brand)",
-                display: "block",
-                marginBottom: "1rem",
-              }}
-            >
-              Contact Us
-            </span>
-            <h1
-              style={{
-                fontFamily: "'Cormorant Garamond', Georgia, serif",
-                fontWeight: 700,
-                fontSize: "clamp(2.25rem, 4.5vw, 3.5rem)",
-                color: "white",
-                lineHeight: 1.1,
-                marginBottom: "1.25rem",
-              }}
-            >
-              Let's talk about your coverage
-            </h1>
-            <p
-              style={{
-                fontFamily: "Inter, sans-serif",
-                fontSize: "1.125rem",
-                color: "oklch(0.78 0.01 80)",
-                lineHeight: 1.7,
-                maxWidth: "520px",
-              }}
-            >
-              Whether you're starting fresh, looking to review your current coverage, or just have a question — we're here to help.
-            </p>
-          </div>
-        </div>
-      </section>
+      <ContactFirstStep />
 
       {/* Main content */}
-      <section style={{ backgroundColor: "var(--cream)", padding: "5rem 0" }}>
+      <section style={{ backgroundColor: "var(--cream)", padding: "2.5rem 0 5rem" }}>
         <div className="container">
-          <aside aria-label="Optional help before getting in touch" style={{ border: "1px solid oklch(0.82 0.03 155)", borderRadius: "0.75rem", padding: "1.5rem", marginBottom: "2.5rem", background: "white" }}>
-            <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "1.75rem", color: "var(--pine)", marginBottom: "0.5rem" }}>A question is enough to start.</h2>
-            <p style={{ lineHeight: 1.7, marginBottom: "1rem" }}>You can call or send a general question without completing a checklist. If preparation would help, these optional tools explain what to bring and what to ask next. Keep policy numbers, IDs and documents out of public comments; ask the team how to share them privately.</p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem 1.5rem", color: "var(--pine)", fontWeight: 600 }}>
-              <Link href="/start-here" style={{ textDecoration: "underline", textUnderlineOffset: "4px" }}>Choose a starting point</Link>
-              <Link href="/prepare-for-a-conversation" style={{ textDecoration: "underline", textUnderlineOffset: "4px" }}>Prepare for a conversation</Link>
-              <Link href="/what-to-expect" style={{ textDecoration: "underline", textUnderlineOffset: "4px" }}>Know what happens next</Link>
-            </div>
-          </aside>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+            {/* Quote form */}
+            <div id="send-a-question" tabIndex={-1} className="contact-question lg:order-2">
+              <div
+                style={{
+                  backgroundColor: "white",
+                  borderRadius: "0.75rem",
+                  padding: "2rem 2rem 0",
+                  boxShadow: "0 8px 32px rgba(0,0,0,0.08)",
+                }}
+              >
+                <h2
+                  style={{
+                    fontFamily: "'Cormorant Garamond', Georgia, serif",
+                    fontWeight: 700,
+                    fontSize: "1.5rem",
+                    color: "var(--pine)",
+                    marginBottom: "0.375rem",
+                  }}
+                >
+                  Send a question or request a quote
+                </h2>
+                <p
+                  style={{
+                    fontFamily: "Inter, sans-serif",
+                    fontSize: "0.9375rem",
+                    color: "oklch(0.45 0.01 250)",
+                    marginBottom: "1.25rem",
+                    lineHeight: 1.6,
+                  }}
+                >
+                  Start with the topic and your contact details. Please do not include policy numbers, IDs or private documents. A local agent can help you decide what to discuss next.
+                </p>
+              </div>
+              <QuoteForm />
+            </div>
             {/* Contact info */}
-            <div>
+            <div className="lg:order-1">
               <div className="fade-up">
                 <span className="section-label">Get in Touch</span>
                 <div className="amber-rule" style={{ marginTop: "0.75rem" }} />
@@ -349,42 +345,16 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Quote form */}
-            <div className="fade-up" style={{ transitionDelay: "80ms", position: "sticky", top: "6rem" }}>
-              <div
-                style={{
-                  backgroundColor: "white",
-                  borderRadius: "0.75rem",
-                  padding: "2rem 2rem 0",
-                  boxShadow: "0 8px 32px rgba(0,0,0,0.08)",
-                }}
-              >
-                <h2
-                  style={{
-                    fontFamily: "'Cormorant Garamond', Georgia, serif",
-                    fontWeight: 700,
-                    fontSize: "1.5rem",
-                    color: "var(--pine)",
-                    marginBottom: "0.375rem",
-                  }}
-                >
-                  Get a Quote
-                </h2>
-                <p
-                  style={{
-                    fontFamily: "Inter, sans-serif",
-                    fontSize: "0.9375rem",
-                    color: "oklch(0.45 0.01 250)",
-                    marginBottom: "1.25rem",
-                    lineHeight: 1.6,
-                  }}
-                >
-                  Fill out the form and a local agent will be in touch shortly.
-                </p>
-              </div>
-              <QuoteForm />
-            </div>
           </div>
+          <aside aria-label="Optional help before getting in touch" style={{ border: "1px solid oklch(0.82 0.03 155)", borderRadius: "0.75rem", padding: "1.5rem", marginTop: "2.5rem", background: "white" }}>
+            <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "1.75rem", color: "var(--pine)", marginBottom: "0.5rem" }}>If you'd like to prepare first.</h2>
+            <p style={{ lineHeight: 1.7, marginBottom: "1rem" }}>You can call or send a general question without completing a checklist. If preparation would help, these optional tools explain what to bring and what to ask next. Keep policy numbers, IDs and documents out of public comments; ask the team how to share them privately.</p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem 1.5rem", color: "var(--pine)", fontWeight: 600 }}>
+              <Link href="/start-here" style={{ textDecoration: "underline", textUnderlineOffset: "4px" }}>Choose a starting point</Link>
+              <Link href="/prepare-for-a-conversation" style={{ textDecoration: "underline", textUnderlineOffset: "4px" }}>Prepare for a conversation</Link>
+              <Link href="/what-to-expect" style={{ textDecoration: "underline", textUnderlineOffset: "4px" }}>Know what happens next</Link>
+            </div>
+          </aside>
         </div>
       </section>
 

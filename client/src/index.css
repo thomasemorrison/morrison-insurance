@@ -413,3 +413,78 @@
   color: oklch(0.52 0.01 250) !important;
   font-family: "Inter", sans-serif !important;
 }
+
+/* December 21 review: clear local offer and first-screen human contact. */
+.local-agent-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--pine);
+  color: white;
+}
+.local-agent-hero-photo, .local-agent-hero-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.local-agent-hero-photo { object-fit: cover; object-position: center 40%; }
+.local-agent-hero-shade {
+  background: linear-gradient(100deg, oklch(0.18 0.06 155 / 0.94) 0%, oklch(0.18 0.06 155 / 0.85) 40%, oklch(0.18 0.06 155 / 0.20) 100%);
+}
+.local-agent-hero-content { position: relative; padding-top: 3.5rem; padding-bottom: 3.5rem; }
+.local-agent-eyebrow {
+  font-family: Inter, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amber-brand);
+  margin-bottom: 1rem;
+}
+.local-agent-hero h1, .contact-first-step h1 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(2.4rem, 4.3vw, 3.8rem);
+  line-height: 1.08;
+  max-width: 680px;
+  margin-bottom: 1.25rem;
+}
+.local-agent-hero h1 span { color: var(--amber-brand); }
+.local-agent-intro {
+  max-width: 555px;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: oklch(0.92 0.01 80);
+  margin-bottom: 1.75rem;
+}
+.local-agent-call { gap: 0.625rem; padding: 0.875rem 1.25rem; min-height: 48px; }
+.local-agent-number { font-weight: 500; }
+.local-agent-alternative { margin-top: 1rem; font-size: 0.9375rem; }
+.local-agent-alternative a { text-decoration: underline; text-underline-offset: 4px; }
+.local-agent-proof { margin-top: 1.75rem; font-size: 0.875rem; color: oklch(0.9 0.01 80); }
+.contact-first-step { background: var(--pine); color: white; padding: 2rem 0 2.5rem; }
+.contact-breadcrumb { display: flex; align-items: center; gap: 0.625rem; margin-bottom: 1.5rem; font-size: 0.875rem; color: oklch(0.88 0.01 80); }
+.contact-breadcrumb a { text-decoration: underline; text-underline-offset: 3px; }
+.contact-first-intro { max-width: 620px; font-size: 1.0625rem; line-height: 1.65; color: oklch(0.92 0.01 80); }
+.contact-first-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.875rem; margin-top: 1.5rem; }
+.contact-first-actions .btn-amber, .contact-first-actions .btn-white { min-height: 48px; padding: 0.875rem 1.25rem; }
+.contact-form-jump { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+.contact-first-hours { max-width: 660px; margin-top: 1.5rem; font-size: 0.875rem; line-height: 1.6; color: oklch(0.92 0.01 80); }
+.contact-first-expectation { max-width: 640px; margin-top: 0.5rem; font-size: 0.875rem; line-height: 1.6; color: oklch(0.92 0.01 80); }
+.contact-question { scroll-margin-top: 7rem; }
+.contact-question:focus { outline: 2px solid var(--amber-brand); outline-offset: 6px; }
+.local-agent-hero a:focus-visible, .contact-first-step a:focus-visible { outline: 3px solid white; outline-offset: 5px; }
+@media (min-width: 1024px) {
+  .local-agent-hero-content { padding-top: 4rem; padding-bottom: 4rem; }
+  .contact-question { position: sticky; top: 6rem; }
+}
+@media (max-width: 639px) {
+  .local-agent-hero-content { padding-top: 2rem; padding-bottom: 2.5rem; }
+  .local-agent-hero h1 { font-size: 2.4rem; }
+  .local-agent-hero-shade { background: linear-gradient(100deg, oklch(0.18 0.06 155 / 0.94), oklch(0.18 0.06 155 / 0.65)); }
+  .local-agent-call { flex-wrap: wrap; max-width: 100%; }
+  .local-agent-number { width: 100%; padding-left: 1.8rem; }
+  .contact-first-actions { align-items: stretch; flex-direction: column; gap: 0.75rem; }
+  .contact-first-actions .btn-amber, .contact-first-actions .btn-white { justify-content: center; }
+  .contact-first-step h1 { font-size: 2.3rem; }
+}

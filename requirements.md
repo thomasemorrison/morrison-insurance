@@ -1,17 +1,23 @@
-# Morrison website — current refresh requirements
+# Morrison website — current requirements
 
-## December 14, 2026: farm-versus-homeowners article
+## Reader-first local acquisition revision — December 21, 2026
 
-Strengthen the existing `/resources/farm-insurance-vs-homeowners-insurance` page. Do not create a duplicate article or change its canonical URL. The owner selected one existing-page improvement; no unrelated site rebuild is requested.
+Thomas requested an evidence-first acquisition and SEO audit because the website is not generating enough business. Inspect actual desktop and phone buyer paths; rank proven defects by business relevance; revise the homepage offer and the worst contact path for review; obtain a blind independent comparison; and propose a stronger quarterly acquisition strategy. Keep the existing website and community/social commitments. Do not initialize another site, revive the retired app, restart Ads or create another recurring workflow.
 
-The page must answer the difference between farm and homeowners insurance directly, use plain language for Shelby County and Deep East Texas small-acreage owners, and include a comparison, realistic examples and a preparation checklist. Policy-dependent statements must not promise a coverage, price or claim result. Link the checked Texas Department of Insurance and Texas A&M AgriLife sources near the relevant claims.
+The homepage must make insurance help, the Center/Shelby County audience, independent local guidance and a direct human next step clear. Use the existing authentic Center panoramic photo, pine/cream/amber palette and serif/Inter typography. Use the site's established 1923 continuity as one proof point. Do not promise savings, prices, coverage, claim results or response time. Retain all lower homepage content and existing links, forms and testimonials.
 
-Preserve the existing hero asset and original publication marker from RSS. Show the actual refresh date. Keep article metadata, Resources card, RSS and sitemap consistent. Add one contextual inward link from the existing homeowners guide.
+The Contact page must expose phone, email and an anchor to the existing form in its first section. Put the form before the long photo/contact-details column on phones and move optional preparation tools after the primary contact content. Explain a general question is enough and keep private documents out of the general form. Do not change HubSpot fields, identifiers, submission code, consent, tracking or CRM behavior. A read-only field/load check is authorized; synthetic customer submissions are not. A genuine approved controlled submission and receipt/handling readback remain release acceptance checks.
 
-The exact refreshed article must be present in initial response HTML without browser JavaScript, with the same content used by the client component. Scope this rendering change to the one existing article. Do not change hosting, other page rendering, forms, tracking, consent, Google Ads or unrelated routes. Preserve existing commitments and local working changes.
+The seven exact acquisition paths `/`, `/contact`, `/auto-insurance`, `/home-insurance`, `/business-insurance`, `/farm-ranch-insurance` and `/resources` must return their own initial title, description, canonical and social identity. Initial response content must come from the same actual React page components for all visitors. Preserve the existing client `createRoot` model, scoped farm-article rendering, other routes, hosting, database and dependencies. Do not fabricate bot-only answers or migrate the whole application.
 
-Keep a calm human route: call a local agent, bring a property list and renewal, or use the existing preparation and expectations pages. Do not request private policy documents through a general form.
+Verify source, focused regression tests, TypeScript, production build and responsive screenshots. Check the browser-facing preview and actual anchor/contact destinations without sending. Save source and a managed version after successful checks; publication, approved lead receipt test, GSC indexing and social activation remain separate. Auto-publication stays off. Do not claim improved rankings, conversions or engagement from design scores.
 
-Save a tested GitHub source revision and managed checkpoint. Public publication, licensed internal review, Google indexing and social promotion are separate gates. The present request authorizes revision, not immediate release or social activation. Auto-publication stays off.
+The attached game's literal new-app request is awaiting clarification against the retired-app direction; a verified owner/next-step/proof ledger can remain within the report. No raw footage was supplied for the attached video-editing prompt. Do not fabricate footage or claim two video edits were produced.
 
-After a verified release, compare complete equal-length GSC windows for the target query and exact page. Track impressions, clicks, CTR and average position separately from available engagement and qualified local conversations. Use the sole existing Content Desk review rhythm. Do not create another recurring monitor or attribute ranking changes to a single variable when both content and initial HTML changed.
+## Preserved farm-versus-homeowners article — December 14, 2026
+
+Keep `/resources/farm-insurance-vs-homeowners-insurance` as the single canonical article. Preserve its direct answer, comparison, realistic small-acreage examples, preparation checklist, qualified policy language, checked TDI/AgriLife links, existing hero and original publication marker. Retain the actual December 14 refresh date, inward homeowner link, matching Resources/RSS/sitemap metadata and tested same-component initial HTML.
+
+The December 14 one-article rendering limit applied to that prior request. Today's explicit acquisition audit expands initial rendering only to the seven specified existing pages; it does not authorize unrelated changes. Preserve the farm helper and its route-isolation tests.
+
+Use the sole Unified Content Desk to compare complete equal-length GSC windows after verified release. Keep impressions, clicks, CTR and position separate from visits, contact actions, accepted forms and genuine qualified local conversations. No new recurring monitor, paid campaign, outreach, ordinary social activation or email is authorized.

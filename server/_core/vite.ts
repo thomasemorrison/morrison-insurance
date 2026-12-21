@@ -64,6 +64,11 @@ export async function setupVite(app: Express, server: Server) {
         page = injectStaticPageMeta(page, staticPageMeta);
       }
       page = injectFarmArticleHtml(page, articlePath);
+      // Vite handles the existing page CSS imports and keeps source edits fresh.
+      const { injectAcquisitionPageHtml } = await vite.ssrLoadModule(
+        path.resolve(import.meta.dirname, "acquisitionPageHtml.ts"),
+      ) as typeof import("./acquisitionPageHtml");
+      page = injectAcquisitionPageHtml(page, articlePath);
 
       res.status(200).set({ "Content-Type": "text/html" }).end(page);
     } catch (e) {
@@ -84,7 +89,9 @@ export function serveStatic(app: Express) {
     );
   }
 
-  app.use(express.static(distPath));
+  // Keep assets static, but let "/" reach the same scoped HTML response as the
+  // other acquisition routes instead of serving an unmodified index.html.
+  app.use(express.static(distPath, { index: false }));
 
   // fall through to index.html, injecting route-specific meta for crawlers
   app.use("*", (req, res) => {
@@ -96,21 +103,31 @@ export function serveStatic(app: Express) {
     }
 
     const indexPath = path.resolve(distPath, "index.html");
-    fs.readFile(indexPath, "utf-8", (err, html) => {
+    fs.readFile(indexPath, "utf-8", async (err, html) => {
       if (err) {
         res.status(500).send("Internal Server Error");
         return;
       }
-      const articlePath = req.originalUrl.split("?")[0];
-      const articleMeta = ARTICLE_META[articlePath];
-      const staticPageMeta = STATIC_PAGE_META[articlePath];
-      const page = articleMeta
-        ? injectArticleMeta(html, articleMeta)
-        : staticPageMeta
-          ? injectStaticPageMeta(html, staticPageMeta)
-          : html;
-      const contentPage = injectFarmArticleHtml(page, articlePath);
-      res.status(200).set({ "Content-Type": "text/html" }).send(contentPage);
+      try {
+        // The normal esbuild server bundle includes these exact page components.
+        const { injectAcquisitionPageHtml } = await import("./acquisitionPageHtml");
+        const articlePath = req.originalUrl.split("?")[0];
+        const articleMeta = ARTICLE_META[articlePath];
+        const staticPageMeta = STATIC_PAGE_META[articlePath];
+        const page = articleMeta
+          ? injectArticleMeta(html, articleMeta)
+          : staticPageMeta
+            ? injectStaticPageMeta(html, staticPageMeta)
+            : html;
+        const contentPage = injectAcquisitionPageHtml(
+          injectFarmArticleHtml(page, articlePath),
+          articlePath,
+        );
+        res.status(200).set({ "Content-Type": "text/html" }).send(contentPage);
+      } catch (error) {
+        console.error("Could not render initial page HTML", error);
+        res.status(500).send("Internal Server Error");
+      }
     });
   });
 }
